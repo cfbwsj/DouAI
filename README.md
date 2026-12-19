@@ -2,6 +2,10 @@
 
 DouAI 是一个在本地运行的三人斗地主 Web 应用。打实体牌时，可以只录入自己的手牌和公开出牌，让 **DouZero ResNet 2.0** 给出至多三种合法打法。想直接开局，也可以让两名 AI 陪练，或邀请朋友在同一局域网对战。
 
+> **[下载 Windows x64 双击运行版](https://github.com/cfbwsj/DouAI/releases/download/v3.0.0/DouAI-3.0.0-Windows-x64.exe)**　·　[发行说明与校验文件](https://github.com/cfbwsj/DouAI/releases/tag/v3.0.0)
+>
+> Windows 10/11 用户下载 EXE 后双击即可。首次运行会在用户目录解包，加载完模型后自动打开默认浏览器。内置 CPU 推理环境与全部权重，无需安装 Python。使用期间请保留启动窗口。局域网联机、数据保存与卸载见 [Windows 版说明](windows/README.md)。
+
 [快速开始](#快速开始) · [试一手牌](#试一手牌) · [局域网对战](#局域网对战) · [拍照与自动记牌](#拍照与自动记牌) · [开发文档](docs/development.md)
 
 ![DouAI 首页，包含线下出牌助手、历史牌局、人机对战和多人对战入口](docs/home.jpg)
@@ -15,6 +19,8 @@ DouAI 是一个在本地运行的三人斗地主 Web 应用。打实体牌时，
 | 纠正一次记错的出牌 | 历史牌局 | 打开原局，在「记录」里修改并重算 |
 
 ## 快速开始
+
+已下载 Windows EXE 的用户可跳到[试一手牌](#试一手牌)。以下为从源码运行的步骤。
 
 准备 64 位 Python 3.10 或 3.11 和一个现代浏览器。仓库包含三份出牌权重和一份识牌权重，安装依赖后即可离线使用牌桌。CPU 可以直接运行，NVIDIA GPU 可选。前端由 FastAPI 提供，运行时无需 Node.js、Docker 或云端 API。
 
@@ -47,7 +53,7 @@ sh start.sh
 
 终端出现 `Uvicorn running` 后打开 **[http://localhost:8000](http://localhost:8000/)**。首页右上角会显示模型状态和运行设备。按 `Ctrl+C` 停止服务。
 
-> 默认监听所有网卡，适合可信局域网。只在本机运行时，可在启动前设置 `DOUAI_HOST=127.0.0.1`。请勿将服务直接暴露到公网。GPU 安装、环境变量和端口配置见[运行配置](docs/development.md#运行配置)。
+> 源码版启动脚本默认监听所有网卡，适合可信局域网。只在本机运行时，可在启动前设置 `DOUAI_HOST=127.0.0.1`。请勿将服务直接暴露到公网。GPU 安装、环境变量和端口配置见[运行配置](docs/development.md#运行配置)。
 
 ## 试一手牌
 
